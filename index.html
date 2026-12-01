@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>David Rosales — Jr Design Technologist (Light)</title>
+<meta name="description" content="Jr Design Technologist with 10+ years in graphic design. I turn repetitive creative production into tools, plugins and AI workflows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--ink:#10133f;--mute:#586081;--navy:#e5e8f7;--cy:#0a8fb0;--lime:#c6ff3d;--acc:#1b4dff;--pink:#e0307f;--card:#ffffff;--line:#d9ddef}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;overflow-x:hidden;cursor:none}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+::selection{background:var(--lime);color:#000}
+
+/* cursor */
+.cur{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--lime);pointer-events:none;z-index:999;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+.cur.big{width:70px;height:70px}
+@media (hover:none){body{cursor:auto}.cur{display:none}}
+
+/* loader */
+#loader{position:fixed;inset:0;background:var(--navy);z-index:1000;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}
+#loader .n{font-size:clamp(80px,22vw,320px);font-weight:900;line-height:.8;color:var(--lime)}
+#loader .t{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;z-index:50;mix-blend-mode:difference}
+nav .logo{font-weight:900;letter-spacing:.05em}
+nav ul{display:flex;gap:28px;list-style:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+nav a:hover{color:var(--lime)}
+@media(max-width:700px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;padding:18vh 4vw 8vh;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.hero>*:not(canvas){position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--cy)}
+h1{font-size:clamp(48px,11vw,176px);font-weight:900;line-height:.88;letter-spacing:-.035em;text-transform:uppercase;margin:3vh 0}
+h1 .l{display:block;overflow:hidden}
+h1 .l span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+body.ready h1 .l span{transform:none}
+h1 .l:nth-child(2) span{transition-delay:.12s;color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1 .l:nth-child(3) span{transition-delay:.24s;color:var(--lime)}
+h1 .l:nth-child(4) span{transition-delay:.36s;color:var(--lime)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.hero-foot p{max-width:460px;color:var(--mute);line-height:1.6;font-size:15px}
+.hero-foot p b{color:var(--ink)}
+.scroll{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--navy);padding:18px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 28s linear infinite;font-size:clamp(22px,3.4vw,44px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.marq i{font-style:normal;color:var(--lime);margin:0 28px}
+.marq.rev div{animation-direction:reverse;color:transparent;-webkit-text-stroke:1px var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:14vh 4vw}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:7vh;gap:20px;flex-wrap:wrap}
+.sh h2{font-size:clamp(40px,7vw,110px);font-weight:900;line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+.sh span{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--bg);padding:42px 28px;transition:background .3s}
+.stat:hover{background:var(--navy)}
+.stat b{white-space:nowrap}
+.stat b .sf{font-style:normal;font-size:.38em;letter-spacing:0;margin-left:.12em;color:var(--cy)}
+.stat b{display:block;font-size:clamp(44px,6vw,88px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--lime)}
+.stat small{display:block;margin-top:12px;color:var(--mute);font-size:13px;line-height:1.5}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.card{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.card.w{grid-column:span 12}
+.card:hover{border-color:var(--cy)}
+.viz{height:320px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b0f33,#151a52)}
+.card.w .viz{height:380px}
+.body{padding:28px 30px 32px}
+.body .tag{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--cy)}
+.body h3{font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.02em;margin:10px 0 12px;text-transform:uppercase}
+.body p{color:var(--mute);line-height:1.65;font-size:14.5px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:11px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+.res{display:flex;gap:32px;margin-top:22px;flex-wrap:wrap}
+.res div b{font-size:30px;font-weight:900;color:var(--lime);display:block;line-height:1}
+.res div small{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){.card{grid-column:span 12}}
+
+/* viz bits */
+.chipgrid{position:absolute;inset:26px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chipgrid span{font:600 11px "JetBrains Mono",monospace;padding:6px 9px;border-radius:6px;background:#1b2260;color:#cfd6ff;animation:pulse 3s infinite}
+.chipgrid span.dnp{text-decoration:line-through;opacity:.35;animation:none}
+@keyframes pulse{50%{background:var(--cy);color:#001}}
+.chat{position:absolute;inset:30px 40px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.chat div{padding:12px 16px;border-radius:14px;font-size:13px;max-width:78%;line-height:1.5}
+.chat .q{background:#16444e;align-self:flex-end}
+.chat .a{background:#1b2260;color:#cfd6ff}
+.chat .a:after{content:"▍";color:var(--lime);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.tree{position:absolute;inset:30px 36px;font:12px/2 "JetBrains Mono",monospace;color:#aab3ec}
+.tree .old{color:#ff7a9c;text-decoration:line-through}
+.tree .new{color:var(--lime)}
+.tree .ok{color:var(--cy)}
+.bars{position:absolute;inset:40px;display:flex;align-items:flex-end;gap:36px;justify-content:center}
+.bars div{width:34%;border-radius:10px 10px 0 0;position:relative;transform-origin:bottom;transform:scaleY(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.card.in .bars div{transform:none}
+.bars div em{position:absolute;top:-30px;left:0;right:0;text-align:center;font:600 13px "JetBrains Mono",monospace;font-style:normal}
+.diff{position:absolute;inset:34px 40px;font:12.5px/1.9 "JetBrains Mono",monospace}
+.diff .bad{background:rgba(255,79,163,.2);border-left:3px solid var(--pink);padding:0 10px}
+.diff .good{background:rgba(198,255,61,.12);border-left:3px solid var(--lime);padding:0 10px}
+.diff .warn{background:rgba(30,184,220,.14);border-left:3px solid var(--cy);padding:0 10px}
+#dots{position:absolute;inset:0;width:100%;height:100%}
+.bigno{position:absolute;left:36px;bottom:24px;font-size:clamp(46px,7vw,96px);font-weight:900;letter-spacing:-.04em;color:#fff;text-shadow:0 4px 30px #07091c}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* craft archive */
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.tile{aspect-ratio:4/5;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .4s}
+.tile:hover{transform:translateY(-8px) rotate(-1deg)}
+.tile h4{font-size:24px;font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.02em;position:relative;z-index:1}
+.tile p{font-size:12px;line-height:1.5;position:relative;z-index:1;opacity:.85}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.t1{background:#f5f0dc;color:#0d4a58}.t2{background:linear-gradient(160deg,#0033a0,#00c6ff);color:#fff}
+.t3{background:#232323;color:#d9b66a}.t4{background:linear-gradient(160deg,#ff6a5e,#7b2ff7);color:#fff}
+.t5{background:#10133f;color:#fff}
+
+/* experience */
+.xp{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:160px 1fr 1.2fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .3s,background .3s}
+.row:hover{padding-left:18px;background:linear-gradient(90deg,rgba(30,184,220,.1),transparent)}
+.row .yr{color:var(--mute);font-size:13px}
+.row h5{font-size:22px;font-weight:900;text-transform:uppercase}
+.row p{color:var(--mute);font-size:14px;line-height:1.6}
+@media(max-width:800px){.row{grid-template-columns:1fr}}
+
+/* skills */
+.sk{display:flex;flex-wrap:wrap;gap:12px}
+.sk span{font-size:clamp(16px,2vw,26px);font-weight:700;padding:12px 24px;border:1px solid var(--line);border-radius:99px;transition:.25s}
+.sk span:hover{background:var(--lime);color:#000;border-color:var(--lime);transform:translateY(-4px)}
+
+/* contact */
+.contact{text-align:center;padding:18vh 4vw 8vh;position:relative}
+.contact h2{font-size:clamp(36px,7vw,120px);font-weight:900;line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.contact h2 em{font-style:normal;color:var(--lime)}
+.mail{display:inline-flex;margin-top:6vh;padding:24px 46px;border-radius:99px;background:var(--lime);color:#000;font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:14px;transition:transform .2s}
+.links{display:flex;justify-content:center;gap:36px;margin-top:5vh;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+.links a:hover{color:var(--lime)}
+footer{padding:30px 4vw;color:var(--mute);font-size:12px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .l span{transform:none}}
+
+/* stories */
+.story{display:grid;grid-template-columns:minmax(260px,1fr) 1.6fr;gap:5vw;align-items:start;margin-bottom:12vh}
+.story.slim{display:block;margin-bottom:5vh}
+.story-txt{position:sticky;top:14vh}
+.story.slim .story-txt{position:static;max-width:720px}
+.story-txt h3{font-size:clamp(38px,5.4vw,84px);font-weight:900;line-height:.92;letter-spacing:-.03em;text-transform:uppercase;margin:12px 0 18px}
+.story-txt .tag{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--cy)}
+.story-txt p{color:var(--mute);line-height:1.7;max-width:56ch}
+.story-img{columns:2;column-gap:16px}
+.story-img img{width:100%;height:auto;display:block;margin-bottom:16px;border-radius:16px;break-inside:avoid;background:var(--card)}
+.zoom{cursor:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
+.zoom:hover{transform:scale(1.025);filter:brightness(1.08)}
+.hs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4vw 18px;margin:0 -4vw;scrollbar-width:none;cursor:grab}
+.hs::-webkit-scrollbar{display:none}
+.hs.drag{cursor:grabbing;scroll-snap-type:none}
+.hs img{height:min(46vh,380px);width:auto;border-radius:16px;scroll-snap-align:start;flex:none;user-select:none;-webkit-user-drag:none}
+.hsbar{height:3px;background:var(--line);border-radius:3px;margin:6px 0 10px;overflow:hidden}
+.hsbar i{display:block;height:100%;width:20%;background:var(--lime);border-radius:3px;transition:margin .1s}
+.hint{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:14vh}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(120px,19vw);gap:16px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:16px;background:var(--card)}
+.m-a{grid-column:span 3}.m-b{grid-column:span 3}.m-c{grid-column:span 4}.m-d{grid-column:span 2;grid-row:span 2}
+.m-e{grid-column:span 2;grid-row:span 2}.m-f{grid-column:span 2}.m-g{grid-column:span 2;grid-row:span 2}
+.m-f,.m-g{object-position:center}
+#lb{position:fixed;inset:0;background:rgba(5,7,20,.94);z-index:900;display:none;align-items:center;justify-content:center;padding:4vw;backdrop-filter:blur(8px)}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:92vh;border-radius:12px;box-shadow:0 30px 120px #000}
+#lb button{position:absolute;top:22px;right:26px;background:var(--lime);border:0;border-radius:50%;width:46px;height:46px;font-size:18px;font-weight:900;cursor:pointer}
+/* mobile nav */
+.burger{display:none;background:none;border:0;color:#fff;font:700 12px Montserrat;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+#menu{position:fixed;inset:0;background:var(--navy);z-index:60;display:none;flex-direction:column;justify-content:center;gap:2vh;padding:10vw}
+#menu.on{display:flex}
+#menu a{font-size:clamp(38px,12vw,70px);font-weight:900;text-transform:uppercase}
+@media(max-width:700px){.burger{display:block}nav{z-index:70}}
+@media(max-width:900px){
+ .story{grid-template-columns:1fr;gap:28px;margin-bottom:9vh}.story-txt{position:static}
+ .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+ .mosaic img,.mosaic .m-a,.mosaic .m-b,.mosaic .m-c,.mosaic .m-d,.mosaic .m-e,.mosaic .m-f,.mosaic .m-g{grid-column:span 1;grid-row:auto;height:auto;aspect-ratio:4/3}
+ .m-c,.m-a{grid-column:span 2!important}
+ .viz,.card.w .viz{height:260px}
+}
+@media(max-width:560px){.story-img{columns:1}.hs img{height:30vh}.hero{padding-top:16vh}.kicker{font-size:10px;letter-spacing:.2em}.sh h2{font-size:clamp(34px,13vw,60px)}.row{padding:22px 0}.links{flex-direction:column;gap:14px}.mail{padding:20px 26px;font-size:12px}}
+
+.shots{display:grid;gap:10px;margin-top:22px}
+.shots.s3{grid-template-columns:repeat(3,1fr)}
+.shots.s2{grid-template-columns:1fr 1fr}.shots.s2 .first{grid-column:span 2}
+.shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#fff}
+.note{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+@media(max-width:560px){.shots.s3{grid-template-columns:1fr 1fr}.shots.s3 img:last-child{grid-column:span 2}}
+.edu{padding:0 4vw;margin-top:-8vh;color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+/* ===== LIGHT THEME OVERRIDES ===== */
+body{background:var(--bg);color:var(--ink)}
+.cur{background:var(--acc);mix-blend-mode:normal;opacity:.85}
+nav{mix-blend-mode:normal;background:rgba(244,245,251,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav a:hover{color:var(--acc)}
+#loader .n,h1 .l:nth-child(3) span,h1 .l:nth-child(4) span,.stat b,.res div b,.contact h2 em{color:var(--acc)}
+h1 .l:nth-child(2) span{-webkit-text-stroke:2px var(--ink)}
+.stat b .sf{color:var(--cy)}
+.marq{background:#10133f;border-color:#10133f}
+.marq div{color:#fff}.marq i{color:var(--lime)}
+.marq.rev div{color:transparent;-webkit-text-stroke:1px #fff}
+.card{box-shadow:0 10px 40px rgba(16,19,63,.08)}
+.card:hover{box-shadow:0 18px 60px rgba(27,77,255,.16)}
+.viz{color:#f3f5ff}
+.body .tag,.story-txt .tag{color:var(--cy)}
+.chips span{background:#f4f5fb}
+.shots img{border-color:var(--line)}
+.stat:hover{background:var(--navy)}
+.hsbar i{background:var(--acc)}
+.row .yr{color:var(--mute)}
+.links a:hover{color:var(--acc)}
+.sk span{background:#fff}
+.mail{box-shadow:0 12px 40px rgba(198,255,61,.5)}
+.zoom:hover{filter:brightness(1.03)}
+.story-img img,.mosaic img,.hs img{box-shadow:0 8px 30px rgba(16,19,63,.12)}
+#menu a{color:var(--ink)}
+/* ===== PRINT / PDF (applied when ?print) ===== */
+@page{margin:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.ps,html.ps body{width:1440px}
+html.ps #loader,html.ps .cur,html.ps nav,html.ps #menu,html.ps .burger,html.ps #lb,html.ps .hint,html.ps .hsbar,html.ps #fx{display:none!important}
+html.ps *{animation:none!important;transition:none!important}
+html.ps .rv{opacity:1!important;transform:none!important}
+html.ps h1 .l span{transform:none!important}
+html.ps .hero{min-height:auto;padding:60px 4vw 40px}
+html.ps section{padding:70px 4vw}
+html.ps .sh{margin-bottom:40px}
+html.ps .story{margin-bottom:60px}html.ps .story.slim{margin-bottom:30px}
+html.ps .story-txt{position:static}
+html.ps .hs{overflow:visible;flex-wrap:wrap;margin:0;padding:0}html.ps .hs img{height:300px}
+html.ps .contact{padding:80px 4vw 40px}
+html.ps .edu{margin-top:-30px}
+html.ps h1{margin:27px 0}html.ps .links{margin-top:45px}html.ps .mail{margin-top:54px}
+html.ps .row:hover{padding-left:0;background:none}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div id="loader"><div class="t mono">Loading portfolio</div><div class="n" id="ln">0</div></div>
+
+<nav><a class="logo" href="#top">DR®</a>
+<button class="burger" id="bg" aria-label="Menu">Menu</button><ul><li><a href="#numbers">Impact</a></li><li><a href="#work">Work</a></li><li><a href="#craft">Design</a></li><li><a href="#xp">Path</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div id="menu"><a href="#numbers">Impact</a><a href="#work">Work</a><a href="#craft">Design</a><a href="#xp">Path</a><a href="#contact">Contact</a></div>
+
+<header class="hero" id="top">
+  <canvas id="fx"></canvas>
+  <div class="kicker mono">Jr Design Technologist · 10+ years in graphic design · Costa Rica</div>
+  <h1><span class="l"><span>I build</span></span><span class="l"><span>systems</span></span><span class="l"><span>that elevates</span></span><span class="l"><span>the craft</span></span></h1>
+  <div class="hero-foot">
+    <p><b>David Rosales.</b> After 10+ years in print, digital, and brand work, I know where creative production breaks—and now I build the plugins, apps, and AI workflows to fix it. Automated inspection let me review <b>950,000+ design elements</b> across <b>240+ asset packages</b> in weeks: work that a couple of years ago would have been time consuming effort and a full team, now is the job of one person. Me.</p>
+    <div class="scroll">Scroll ↓</div>
+  </div>
+</header>
+
+<div class="marq"><div id="m1"></div></div>
+
+<section id="numbers">
+  <div class="sh rv"><h2>Impact,<br>in numbers</h2><span>01 / Measured results</span></div>
+  <div class="stats rv">
+    <div class="stat"><b data-n="950" data-s="K+">0</b><small>design elements audited with AI tooling across Figma files</small></div>
+    <div class="stat"><b data-n="240" data-s="+">0</b><small>asset packages mapped to a machine-readable naming convention</small></div>
+    <div class="stat"><b data-n="90" data-s="%">0</b><small>less time to build a metrics dashboard (4–5 hours down to 30 minutes)</small></div>
+    <div class="stat"><b data-n="48" data-s="h/yr">0</b><small>of manual work recovered. That is six full working days a year</small></div>
+    <div class="stat"><b data-n="30" data-s="">0</b><small>locales handled automatically in the production planner</small></div>
+    <div class="stat"><b data-n="10" data-s="+ yrs">0</b><small>in graphic design: print, packaging, digital, brand, ecommerce</small></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sh rv"><h2>Selected<br>work</h2><span>02 / Tools I built &amp; shaped</span></div>
+  <div class="work">
+
+    <article class="card w rv">
+      <div class="viz"><canvas id="dots"></canvas><div class="bigno mono" id="bn">950,000</div></div>
+      <div class="body"><div class="tag mono">Figma plugin · Audit + automation</div>
+        <h3>Template Readiness Inventory</h3>
+        <p>AI audits showed the Figma files could not feed automation: naming drift made them unreadable by machines. I built a plugin that scans pages against a reviewed semantic alias registry, reports coverage, and previews controlled layer renames before anything changes.</p>
+        <div class="res"><div><b>950K+</b><small>elements mapped</small></div><div><b>240+</b><small>asset packages</small></div><div><b>0</b><small>changes without a preview and confirmation</small></div></div>
+        <div class="chips"><span>Figma Plugin API</span><span>JavaScript</span><span>Preview-first renames</span><span>Collision blocking</span><span>JSON / CSV export</span></div></div>
+    </article>
+
+    <article class="card rv">
+      <div class="viz"><div class="chipgrid" id="chips"></div></div>
+      <div class="body"><div class="tag mono">Web app · Production planning</div>
+        <h3>Bulk Automation Parsing Tool</h3>
+        <p>Turns content-heavy Excel files into a clear production plan. It counts assets using the asset tracker, compares them against required locales and copy variations, and exports copy-version templates into a dashboard that totals all assets and lets you attach design references—cutting effort from weeks to minutes.</p>
+        <div class="res"><div><b>30</b><small>locales</small></div><div><b>ZIP</b><small>bulk export</small></div></div>
+        <div class="chips"><span>React</span><span>Figma Make</span><span>CSV parsing</span><span>IndexedDB</span></div>
+        <div class="shots s2">
+          <img class="zoom first" src="assets/apps/puzzle-dashboard.jpg" alt="Production dashboard: assets by design version, copy version and locale, with totals and export buttons" width="2160" height="1290" loading="lazy">
+          <img class="zoom first" src="assets/apps/puzzle-setup.jpg" alt="Setup screen: channels, uploaded asset files, visual references and copy matrix" width="2160" height="1500" loading="lazy">
+        </div>
+        <div class="note mono">Interface shown with sample data</div></div>
+    </article>
+
+    <article class="card rv">
+      <div class="viz"><div class="chat"><div class="q">What's the SLA for a seasonal refresh?</div><div class="a">Seasonal refreshes are Non-HVE requests with a 2–3 business day turnaround and 1 revision round. (Source: Non-HVE SOP)</div></div></div>
+      <div class="body"><div class="tag mono">AI assistant · Knowledge management</div>
+        <h3>Knowledge Base</h3>
+        <p>One home for team standards, with an AI assistant that answers only from the team's own documents and cites its source. Admins manage the documents and see monthly usage reports.</p>
+        <div class="res"><div><b>3</b><small>verticals</small></div><div><b>2</b><small>access levels</small></div></div>
+        <div class="chips"><span>Vibe coding</span><span>Information architecture</span><span>Grounded answers</span><span>Admin reports</span></div>
+        <div class="shots s2">
+          <img class="zoom first" src="assets/apps/kb-chat.jpg" alt="Knowledge Base AI assistant answering a question with its source" width="918" height="511" loading="lazy">
+          <img class="zoom" src="assets/apps/kb-admin.jpg" alt="Admin screen to upload and manage documents" width="918" height="511" loading="lazy">
+          <img class="zoom" src="assets/apps/kb-reports.jpg" alt="Admin usage reports" width="918" height="511" loading="lazy">
+        </div>
+        <div class="note mono">Interface illustrations</div></div>
+    </article>
+
+    <article class="card rv">
+      <div class="viz"><div class="bars">
+        <div style="height:100%;background:#2a2f6e"><em>4–5 h</em></div>
+        <div style="height:11%;background:var(--lime)"><em style="color:var(--lime)">30 min</em></div></div></div>
+      <div class="body"><div class="tag mono">AI enablement · Metrics</div>
+        <h3>Automated Metrics Dashboards</h3>
+        <p>As AI Enablement Champion, I partnered with the team's business analyst to replace manual data processing with automated Quick Suite dashboards.</p>
+        <div class="res"><div><b>87.5–90%</b><small>faster</small></div><div><b>12 h</b><small>saved so far</small></div><div><b>48 h</b><small>per year</small></div></div>
+        <div class="chips"><span>Quick Suite</span><span>Process design</span><span>Data quality</span></div></div>
+    </article>
+
+    <article class="card rv">
+      <div class="viz"><div class="diff">
+        <div class="good">✓ HEADLINE · matches copy matrix</div>
+        <div class="warn">⚠ CTA · "Shop now" ≠ "Shop Now" — warning</div>
+        <div class="bad">✕ LEGAL · text missing — blocker</div>
+        <div class="good">✓ SUBHEAD · matches copy matrix</div>
+        <div class="mono" style="color:var(--cy);margin-top:8px">→ jump to layer</div></div></div>
+      <div class="body"><div class="tag mono">Figma plugin · Quality assurance</div>
+        <h3>Copy Matrix QA</h3>
+        <p>Helped develop a plugin that reads the copy matrices, compares them with the text on every asset, flags mismatches as warnings or blockers, and links straight to the layer that needs fixing.</p>
+        <div class="chips"><span>Figma Plugin API</span><span>Copy matrix parsing</span><span>Automated QA</span></div>
+        <div class="shots s3">
+          <img class="zoom" src="assets/apps/qa-1.jpg" alt="Copy matrix reviewer plugin: load a CSV copy matrix" width="1000" height="1600" loading="lazy">
+          <img class="zoom" src="assets/apps/qa-2.jpg" alt="Plugin after loading: versions and locales detected" width="1000" height="1600" loading="lazy">
+          <img class="zoom" src="assets/apps/qa-3.jpg" alt="Scan results: matched and mismatched copy per frame" width="1000" height="1600" loading="lazy">
+        </div>
+        <div class="note mono">Interface shown with sample data</div></div>
+    </article>
+
+    <article class="card w rv">
+      <div class="viz"><div class="tree">
+        <div class="mono ok">▸ Page · Flip</div>
+        <div>&nbsp;&nbsp;▸ <span class="old">Frame 4821</span> → <span class="new">frame/gateway/dv07</span></div>
+        <div>&nbsp;&nbsp;▸ <span class="old">Gatway CTA</span> → <span class="new">component/cta/gateway</span> <span class="ok">(typo fixed)</span></div>
+        <div>&nbsp;&nbsp;▸ <span class="old">Copy final v2</span> → <span class="new">text/headline/primary</span></div>
+        <div>&nbsp;&nbsp;▸ <span style="color:#ff9d00">TBD</span> · left unresolved until a name is approved</div>
+        <div class="ok">✓ no collisions · 4 of 4 groups reviewed</div></div></div>
+      <div class="body"><div class="tag mono">Standards · Automation readiness</div>
+        <h3>Naming Standards &amp; Digital Asset Generator audit</h3>
+        <p>I mapped every element at node level to create the team's source of truth, then set the direction: standardize frame, channel and component naming, fix typos, adopt a machine-readable convention. Earlier, I helped identify, categorize, process and test a set of 300 asset packages for an automated asset generator, with 286 evaluated and 33 QA-tested.</p>
+        <div class="res"><div><b>300</b><small>packages identified</small></div><div><b>286</b><small>evaluated</small></div><div><b>33</b><small>QA tested</small></div><div><b>70+</b><small>team hours</small></div></div></div>
+    </article>
+  </div>
+</section>
+
+<div class="marq rev"><div id="m2"></div></div>
+
+<section id="craft">
+  <div class="sh rv"><h2>Selected<br>design</h2><span>03 / Ten years of craft</span></div>
+
+  <!-- Amazon -->
+  <div class="story">
+    <div class="story-txt rv">
+      <div class="tag mono">Amazon marketplace · Brand launch</div>
+      <h3>Agua Dulce<br>Coffee</h3>
+      <p>Listing images, A+ Content and Storefront for a premium Costa Rican coffee entering a crowded market. The goal: visual identity that drives first sales and brand recognition. Every image answers a buying question: how is it roasted, how do I brew it, why is the packaging special.</p>
+      <div class="chips"><span>Listing images</span><span>A+ Content</span><span>Storefront</span><span>Infographics</span><span>Photo compositing</span></div>
+    </div>
+    <div class="story-img">
+      <img class="zoom rv" src="assets/work/coffee-hero.jpg" alt="Agua Dulce whole bean bag and tube packaging with coffee beans" width="719" height="806" loading="lazy">
+      <img class="zoom rv" src="assets/work/coffee-forest.jpg" alt="Agua Dulce bag over a misty Costa Rican forest" width="648" height="812" loading="lazy">
+      <img class="zoom rv" src="assets/work/coffee-valve.jpg" alt="Packaging infographic: degassing valve, sustainable tube" width="828" height="1036" loading="lazy">
+      <img class="zoom rv" src="assets/work/coffee-roast.jpg" alt="Roast level scale infographic" width="826" height="1036" loading="lazy">
+      <img class="zoom rv" src="assets/work/coffee-brewing.jpg" alt="Brewing method and grind size infographic" width="829" height="1035" loading="lazy">
+      <img class="zoom rv wide" src="assets/work/storefront.jpg" alt="Amazon Storefront layout" width="902" height="1081" loading="lazy">
+      <img class="zoom rv wide" src="assets/work/aplus.jpg" alt="A+ Content module" width="686" height="1278" loading="lazy">
+    </div>
+  </div>
+
+  <!-- McKinsey -->
+  <div class="story slim">
+    <div class="story-txt rv">
+      <div class="tag mono">Consulting · Presentation design</div>
+      <h3>Unfolding<br>Opportunities</h3>
+      <p>A slide system for a service launch. Origami shapes sit beside real-world counterparts (a bird, a boat, a koi, a flower), so an abstract idea reads at a glance and the deck stays on brand.</p>
+    </div>
+  </div>
+  <div class="hs rv" id="hs">
+    <img class="zoom" src="assets/work/mck-bird.jpg" alt="Slide: origami bird next to a heron" width="741" height="418" loading="lazy">
+    <img class="zoom" src="assets/work/mck-boat.jpg" alt="Slide: paper boat next to a sailboat" width="764" height="430" loading="lazy">
+    <img class="zoom" src="assets/work/mck-koi.jpg" alt="Slide: origami koi next to a koi fish" width="827" height="466" loading="lazy">
+    <img class="zoom" src="assets/work/mck-plane.jpg" alt="Slide: origami paper plane" width="764" height="429" loading="lazy">
+    <img class="zoom" src="assets/work/mck-flower.jpg" alt="Slide: origami flower" width="827" height="466" loading="lazy">
+  </div>
+  <div class="hsbar rv"><i id="hsb"></i></div><div class="hint mono rv">Drag or scroll sideways →</div>
+
+  <!-- Brand & print -->
+  <div class="story slim">
+    <div class="story-txt rv">
+      <div class="tag mono">Brand · Print · Packaging</div>
+      <h3>Identity &amp;<br>print</h3>
+      <p>From a wine brand's logo, typography, bottle, manual and trade-show booth, to data-heavy consulting infographics and packaging with dielines, keeping every piece consistent with its brand.</p>
+    </div>
+  </div>
+  <div class="mosaic rv">
+    <img class="zoom m-a" src="assets/work/amaral-manual.jpg" alt="El Viejo Amaral brand manual cover" width="813" height="389" loading="lazy">
+    <img class="zoom m-b" src="assets/work/amaral-booth.jpg" alt="El Viejo Amaral trade-show booth render" width="772" height="372" loading="lazy">
+    <img class="zoom m-c" src="assets/work/city.jpg" alt="Smart-city infographic illustration" width="974" height="517" loading="lazy">
+    <img class="zoom m-d" src="assets/work/print-dark.jpg" alt="Dark consulting infographic layout" width="402" height="716" loading="lazy">
+    <img class="zoom m-e" src="assets/work/print-light.jpg" alt="Light consulting brochure layout" width="509" height="716" loading="lazy">
+    <img class="zoom m-f" src="assets/work/pack-cookie.jpg" alt="Cookie packaging label design" width="630" height="450" loading="lazy">
+    <img class="zoom m-g" src="assets/work/pack-cologne.jpg" alt="Cologne box dieline" width="372" height="716" loading="lazy">
+  </div>
+</section>
+
+<div id="lb" aria-hidden="true"><button aria-label="Close">✕</button><img alt=""></div>
+
+<section id="xp">
+  <div class="sh rv"><h2>The path</h2><span>04 / Experience</span></div>
+  <div class="xp rv">
+    <div class="row"><div class="yr mono">2025 — Now</div><h5>Amazon<br><small style="font-size:13px;color:var(--cy)">Visual Designer · AI Enablement Champion</small></h5><p>Partner with submitters to turn briefs into bespoke visual design with Adobe Creative Cloud and Figma. Lead design-automation work: plugins, AI audits, naming standards, and dashboards.</p></div>
+    <div class="row"><div class="yr mono">2024 — Now</div><h5>Freelance<br><small style="font-size:13px;color:var(--cy)">Graphic Designer</small></h5><p>Brand, packaging and Amazon listing design for independent brands, from launch to growth.</p></div>
+    <div class="row"><div class="yr mono">2017 — 2024</div><h5>McKinsey &amp; Company<br><small style="font-size:13px;color:var(--cy)">Graphic Designer</small></h5><p>Presentations, infographics and print for a global consulting firm, protecting brand consistency at scale.</p></div>
+    <div class="row"><div class="yr mono">2012 — 2017</div><h5>Jump Creative Solutions<br><small style="font-size:13px;color:var(--cy)">Graphic Designer</small></h5><p>Print, web, social media and e-marketing for agency clients.</p></div>
+  </div>
+</section>
+
+<p class="edu rv mono">B.A. in Graphic Design · Universidad Fidélitas</p>
+<section>
+  <div class="sh rv"><h2>Toolbox</h2><span>05 / What I work with</span></div>
+  <div class="sk rv"><span>Figma</span><span>Figma Plugin API</span><span>Figma Make</span><span>JavaScript</span><span>React</span><span>HTML / CSS</span><span>Claude / AI-assisted coding</span><span>MCP</span><span>Quick Suite</span><span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>Design systems</span><span>Naming &amp; metadata standards</span><span>English · Spanish</span></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="rv">Have a workflow<br>that <em>needs agentic automation?</em></h2>
+  <a class="mail" href="mailto:drosales.2710@gmail.com" data-big>drosales.2710@gmail.com ↗</a>
+  <div class="links"><a href="https://www.linkedin.com/in/davidrosales-279543127" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top ↑</a></div>
+</section>
+<footer><span>© 2026 David Rosales · <a href="index-dark.html" style="text-decoration:underline">Dark version</a></span><span class="mono">Jr Design Technologist · San José, Costa Rica</span></footer>
+
+<script>
+window.__print=location.search.includes('print');
+if(window.__print){document.documentElement.classList.add('ps');addEventListener('DOMContentLoaded',()=>{document.getElementById('loader').remove();document.body.classList.add('ready');document.querySelectorAll('img').forEach(i=>i.loading='eager');document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-n]').forEach(el=>{el.innerHTML=el.dataset.n+(el.dataset.s?'<i class="sf">'+el.dataset.s+'</i>':'')})})}
+const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* marquee */
+const words=['Jr Design Technologist','Figma Plugins','AI Workflows','Automation','Design Systems','Brand','Packaging'];
+const mk=()=>words.map(w=>w+'<i>✦</i>').join('');
+$('#m1').innerHTML=mk()+mk()+mk()+mk();$('#m2').innerHTML=mk()+mk()+mk()+mk();
+/* loader */
+let p=0;const ln=$('#ln');
+const t=setInterval(()=>{p+=Math.ceil(Math.random()*9);if(p>=100){p=100;clearInterval(t);setTimeout(()=>{$('#loader')&&$('#loader').classList.add('done');document.body.classList.add('ready')},250)}if(ln)ln.textContent=p},reduce?1:45);
+/* cursor */
+const cur=$('#cur');addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('a,.card,.tile,.sk span').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
+/* reveal + counters + card in */
+const cnt=el=>{const n=+el.dataset.n,s=el.dataset.s;let c=0;const st=performance.now();const f=now=>{const k=Math.min(1,(now-st)/1600);c=Math.round(n*(1-Math.pow(1-k,3)));el.innerHTML=c+(s?'<i class="sf">'+s+'</i>':'');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(cnt);io.unobserve(e.target)}}),{threshold:.15});
+if(!window.__print)document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* card tilt */
+if(!reduce)document.querySelectorAll('.card:not(.w)').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+/* magnetic button */
+const m=$('.mail');m.addEventListener('mousemove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.35}px)`});m.addEventListener('mouseleave',()=>m.style.transform='');
+/* locale chips */
+const loc=['US-EN','US-ES','EU-EN','UK-EN','DE-DE','FR-FR','IT-IT','ES-ES','CA-EN','CA-FR','MX-ES','BR-PT','AR-ES','CO-ES','CL-ES','AU-EN','NZ-EN','JP-JP','IN-EN','GT-ES','ES-PT','DE-EN','FR-EN','IT-EN','ES-EN','AR-EN','CO-EN','CL-EN'];
+$('#chips').innerHTML=loc.map((l,i)=>`<span class="${[4,13,17].includes(i)?'dnp':''}" style="animation-delay:${(i*.13)%3}s">${l}</span>`).join('');
+/* hero canvas: node field that reacts to cursor */
+(function(){const c=$('#fx'),x=c.getContext('2d');let w,h,pts=[],mx=-999,my=-999;
+const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;pts=Array.from({length:Math.min(120,Math.floor(w*h/14000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+rs();addEventListener('resize',rs);c.parentElement.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+(function loop(){x.clearRect(0,0,w,h);for(const a of pts){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;const dm=Math.hypot(a.x-mx,a.y-my);if(dm<140){a.x+=(a.x-mx)/dm*1.6;a.y+=(a.y-my)/dm*1.6}
+x.fillStyle=dm<140?'#1b4dff':'#0a8fb0';x.fillRect(a.x,a.y,3,3);
+for(const b of pts){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.strokeStyle=`rgba(10,143,176,${.22*(1-d/110)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+if(!reduce)requestAnimationFrame(loop)})()})();
+/* audit dot-field: dots snap from chaos to a grid when visible */
+(function(){const c=$('#dots'),x=c.getContext('2d');let w,h,d=[],k=0,go=false;
+const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;d=[];const gx=Math.floor(w/18),gy=Math.floor(h/18);for(let i=0;i<gx;i++)for(let j=0;j<gy;j++)d.push({gx:i*18+10,gy:j*18+10,rx:Math.random()*w,ry:Math.random()*h,ok:Math.random()<.93})}
+rs();addEventListener('resize',rs);
+new IntersectionObserver(e=>{if(e[0].isIntersecting)go=true},{threshold:.3}).observe(c);
+(function loop(){x.clearRect(0,0,w,h);if(go&&k<1)k=Math.min(1,k+(reduce||window.__print?1:.008));const e=1-Math.pow(1-k,3);
+for(const p of d){const X=p.rx+(p.gx-p.rx)*e,Y=p.ry+(p.gy-p.ry)*e;x.fillStyle=k>.98&&!p.ok?'#ff4fa3':(k>.5?'#1eb8dc':'#4a54a8');x.fillRect(X,Y,4,4)}
+requestAnimationFrame(loop)})()})();
+
+
+if(window.__print){addEventListener('load',()=>setTimeout(()=>{const q=new URLSearchParams(location.search);const T=id=>Math.round(document.querySelector(id).getBoundingClientRect().top+scrollY);
+if(q.has('from')){document.documentElement.style.overflow='hidden';document.body.style.position='relative';document.body.style.top='-'+q.get('from')+'px';document.title='cut'}
+else{document.title=JSON.stringify([...document.querySelectorAll('.hero,.marq,#numbers,#work,.work .card,#craft,.story,.hs,.mosaic,#xp,.contact')].map(e=>Math.round(e.getBoundingClientRect().top+scrollY)).concat([document.documentElement.scrollHeight]))}},2500))}
+/* lightbox */
+const lb=$('#lb'),lbi=lb.querySelector('img');
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z&&!window.__dragged){lbi.src=z.src;lbi.alt=z.alt;lb.classList.add('on')}else if(e.target.closest('#lb')){lb.classList.remove('on')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');$('#menu').classList.remove('on')}});
+/* horizontal gallery: drag + progress */
+(function(){const h=$('#hs'),b=$('#hsb');let d=false,sx=0,sl=0;window.__dragged=false;
+h.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=true;sx=e.clientX;sl=h.scrollLeft;h.classList.add('drag');window.__dragged=false});
+addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)window.__dragged=true;h.scrollLeft=sl-dx});
+addEventListener('pointerup',()=>{if(d){d=false;h.classList.remove('drag');setTimeout(()=>window.__dragged=false,50)}});
+const up=()=>{const m=h.scrollWidth-h.clientWidth;const p=m>0?h.scrollLeft/m:0;b.style.width=(20+p*80)+'%'};h.addEventListener('scroll',up);up()})();
+/* mobile menu */
+const bg=$('#bg'),mn=$('#menu');bg.addEventListener('click',()=>{mn.classList.toggle('on');bg.textContent=mn.classList.contains('on')?'Close':'Menu'});
+mn.addEventListener('click',()=>{mn.classList.remove('on');bg.textContent='Menu'});
+/* parallax on story images */
+if(!reduce)addEventListener('scroll',()=>{document.querySelectorAll('.story-img img').forEach((im,i)=>{const r=im.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const y=((r.top+r.height/2)/innerHeight-.5)*(i%2?-14:14);im.style.translate='0 '+y+'px'}})},{passive:true});
+</script>
+</body></html>
