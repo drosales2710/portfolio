@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>David Rosales — Jr Design Technologist (Light)</title>
+<title>David Rosales — Jr Design Technologist</title>
 <meta name="description" content="Jr Design Technologist with 10+ years in graphic design. I turn repetitive creative production into tools, plugins and AI workflows.">
+<script>
+try {
+  if (!location.search.includes('print') && localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (error) {
+  console.warn('Theme preference could not be loaded:', error);
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -232,6 +239,28 @@ h1 .l:nth-child(2) span{-webkit-text-stroke:2px var(--ink)}
 .zoom:hover{filter:brightness(1.03)}
 .story-img img,.mosaic img,.hs img{box-shadow:0 8px 30px rgba(16,19,63,.12)}
 #menu a{color:var(--ink)}
+/* Theme switch */
+:root[data-theme="dark"]{--bg:#07091c;--ink:#f3f5ff;--mute:#8d94b8;--navy:#10133f;--cy:#1eb8dc;--acc:#c6ff3d;--pink:#ff4fa3;--card:#0e1230;--line:#222850}
+nav{gap:24px}
+nav ul{margin-left:auto}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.theme-toggle:hover{border-color:var(--acc)}
+.theme-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.theme-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .sun,[data-theme="dark"] .theme-toggle .moon{display:none}
+[data-theme="dark"] .theme-toggle .sun{display:block}
+.burger{color:var(--ink)}
+[data-theme="dark"] nav{background:rgba(7,9,28,.85)}
+[data-theme="dark"] .cur{background:var(--lime);mix-blend-mode:difference;opacity:1}
+[data-theme="dark"] .marq{background:var(--navy);border-color:var(--line)}
+[data-theme="dark"] .marq div{color:var(--ink)}
+[data-theme="dark"] .marq.rev div{color:transparent;-webkit-text-stroke:1px var(--ink)}
+[data-theme="dark"] .card,[data-theme="dark"] .card:hover,[data-theme="dark"] .mail,[data-theme="dark"] .story-img img,[data-theme="dark"] .mosaic img,[data-theme="dark"] .hs img{box-shadow:none}
+[data-theme="dark"] .chips span,[data-theme="dark"] .sk span{background:transparent}
+[data-theme="dark"] .sk span:hover{background:var(--lime)}
+[data-theme="dark"] .zoom:hover{filter:brightness(1.08)}
+@media(max-width:700px){nav{gap:12px}.nav-actions{margin-left:auto}.theme-toggle{padding:0 12px}}
 /* ===== PRINT / PDF (applied when ?print) ===== */
 @page{margin:0}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -257,7 +286,8 @@ html.ps .row:hover{padding-left:0;background:none}
 <div id="loader"><div class="t mono">Loading portfolio</div><div class="n" id="ln">0</div></div>
 
 <nav><a class="logo" href="#top">DR®</a>
-<button class="burger" id="bg" aria-label="Menu">Menu</button><ul><li><a href="#numbers">Impact</a></li><li><a href="#work">Work</a></li><li><a href="#craft">Design</a></li><li><a href="#xp">Path</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<ul><li><a href="#numbers">Impact</a></li><li><a href="#work">Work</a></li><li><a href="#craft">Design</a></li><li><a href="#xp">Path</a></li><li><a href="#contact">Contact</a></li></ul>
+<div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Dark</span></button><button class="burger" id="bg" aria-label="Menu">Menu</button></div></nav>
 <div id="menu"><a href="#numbers">Impact</a><a href="#work">Work</a><a href="#craft">Design</a><a href="#xp">Path</a><a href="#contact">Contact</a></div>
 
 <header class="hero" id="top">
@@ -455,12 +485,26 @@ html.ps .row:hover{padding-left:0;background:none}
   <a class="mail" href="mailto:drosales.2710@gmail.com" data-big>drosales.2710@gmail.com ↗</a>
   <div class="links"><a href="https://www.linkedin.com/in/davidrosales-279543127" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top ↑</a></div>
 </section>
-<footer><span>© 2026 David Rosales · <a href="index-dark.html" style="text-decoration:underline">Dark version</a></span><span class="mono">Jr Design Technologist · San José, Costa Rica</span></footer>
+<footer><span>© 2026 David Rosales</span><span class="mono">Jr Design Technologist · San José, Costa Rica</span></footer>
 
 <script>
 window.__print=location.search.includes('print');
 if(window.__print){document.documentElement.classList.add('ps');addEventListener('DOMContentLoaded',()=>{document.getElementById('loader').remove();document.body.classList.add('ready');document.querySelectorAll('img').forEach(i=>i.loading='eager');document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-n]').forEach(el=>{el.innerHTML=el.dataset.n+(el.dataset.s?'<i class="sf">'+el.dataset.s+'</i>':'')})})}
 const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const themeToggle=$('#theme-toggle');
+function updateThemeButton(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  themeToggle.setAttribute('aria-pressed',String(dark));
+  themeToggle.querySelector('span').textContent=dark?'Light':'Dark';
+}
+updateThemeButton();
+themeToggle.addEventListener('click',()=>{
+  const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=theme;
+  updateThemeButton();
+  try { localStorage.setItem('portfolio-theme',theme); }
+  catch(error) { console.warn('Theme preference could not be saved:',error); }
+});
 /* marquee */
 const words=['Jr Design Technologist','Figma Plugins','AI Workflows','Automation','Design Systems','Brand','Packaging'];
 const mk=()=>words.map(w=>w+'<i>✦</i>').join('');
@@ -486,10 +530,13 @@ $('#chips').innerHTML=loc.map((l,i)=>`<span class="${[4,13,17].includes(i)?'dnp'
 (function(){const c=$('#fx'),x=c.getContext('2d');let w,h,pts=[],mx=-999,my=-999;
 const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;pts=Array.from({length:Math.min(120,Math.floor(w*h/14000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
 rs();addEventListener('resize',rs);c.parentElement.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
-(function loop(){x.clearRect(0,0,w,h);for(const a of pts){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;const dm=Math.hypot(a.x-mx,a.y-my);if(dm<140){a.x+=(a.x-mx)/dm*1.6;a.y+=(a.y-my)/dm*1.6}
-x.fillStyle=dm<140?'#1b4dff':'#0a8fb0';x.fillRect(a.x,a.y,3,3);
-for(const b of pts){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.strokeStyle=`rgba(10,143,176,${.22*(1-d/110)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
-if(!reduce)requestAnimationFrame(loop)})()})();
+function loop(){x.clearRect(0,0,w,h);for(const a of pts){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;const dm=Math.hypot(a.x-mx,a.y-my);if(dm<140){a.x+=(a.x-mx)/dm*1.6;a.y+=(a.y-my)/dm*1.6}
+const dark=document.documentElement.dataset.theme==='dark';
+x.fillStyle=dm<140?(dark?'#c6ff3d':'#1b4dff'):(dark?'#1eb8dc':'#0a8fb0');x.fillRect(a.x,a.y,3,3);
+for(const b of pts){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.strokeStyle=`rgba(${dark?'30,184,220':'10,143,176'},${.22*(1-d/110)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+if(!reduce)requestAnimationFrame(loop)}
+if(reduce)themeToggle.addEventListener('click',loop);
+loop()})();
 /* audit dot-field: dots snap from chaos to a grid when visible */
 (function(){const c=$('#dots'),x=c.getContext('2d');let w,h,d=[],k=0,go=false;
 const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;d=[];const gx=Math.floor(w/18),gy=Math.floor(h/18);for(let i=0;i<gx;i++)for(let j=0;j<gy;j++)d.push({gx:i*18+10,gy:j*18+10,rx:Math.random()*w,ry:Math.random()*h,ok:Math.random()<.93})}
